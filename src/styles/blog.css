@@ -561,8 +561,6 @@
 
 @media (hover: hover) and (pointer: fine) {
   .blog-home-btn:hover {
-    background: var(--amber);
-    color: var(--bg);
     transform: translateY(-1px);
   }
 

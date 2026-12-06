@@ -82,7 +82,7 @@ export const PROFILE: ProfileData = {
   contacts: [
     {
       label: 'Email',
-      href: 'mailto:arunbobby226@gmail.com',
+      href: 'mailto:contact.countless463@passinbox.com',
       kind: 'email',
     },
     {
