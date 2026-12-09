@@ -22,7 +22,7 @@
     "@react-three/drei": "10.7.9",
     "@react-three/fiber": "9.8.2",
     "@react-three/postprocessing": "3.2.2",
-    "astro": "7.4.13",
+    "astro": "7.4.14",
     "detect-gpu": "5.0.70",
     "gsap": "3.15.1",
     "hast-util-to-string": "3.0.1",
