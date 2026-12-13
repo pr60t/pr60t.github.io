@@ -207,6 +207,13 @@ export const PROFILE: ProfileData = {
   },
   experience: [
     {
+      org: 'Freelance Software Developer and Privacy Consultant',
+      role: 'Independent',
+      period: '2023-2026',
+      summary:
+        '18 active clients. Open-source privacy tooling setup and consulting; custom hardened Linux-based OS and Linux automation scripts; custom VPN frameworks and Android apps; stock-investment automation framework deployed on a server.',
+    },
+    {
       org: 'SpaceLegion',
       role: 'Founder — Open-source privacy tooling',
       period: '2020-2024',
@@ -217,11 +224,11 @@ export const PROFILE: ProfileData = {
       stack: ['Kotlin', 'Python', 'JavaScript', 'C++'],
     },
     {
-      org: 'Freelance Software Developer and Privacy Consultant',
-      role: 'Independent',
-      period: '2023-2026',
+      org: 'CodeClause',
+      role: 'Data Science Intern · Internship · Remote',
+      period: 'Sep 2023 - Oct 2023 · 2 mos',
       summary:
-        '18 active clients. Open-source privacy tooling setup and consulting; custom hardened Linux-based OS and Linux automation scripts; custom VPN frameworks and Android apps; stock-investment automation framework deployed on a server.',
+        'Completed a remote Data Science internship at CodeClause.',
     },
   ],
   education: [

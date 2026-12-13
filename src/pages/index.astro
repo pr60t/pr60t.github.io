@@ -78,109 +78,47 @@ const latestPosts = getAllPosts().slice(0, 3);
     </div>
   </section>
 
-  <section class="section-band sheet-section" id="projects" aria-labelledby="firedamp-heading">
+  <section class="section-band sheet-section" id="projects" aria-labelledby="projects-heading">
     <div class="section-head">
       <span class="eyebrow">{PROFILE.firedamp.eyebrow} &middot; {PROFILE.firedamp.year}</span>
-      <h2 id="firedamp-heading">{PROFILE.firedamp.title}</h2>
+      <h2 id="projects-heading">Projects</h2>
     </div>
 
-    <div class="case-file-panel artifact-clickable" id="firedamp-sequence" data-scene-hover="firedamp" data-artifact-href="/artifacts/#firedamp">
-      <div class="case-file-header">
-        <div>
-          <p class="mobile-only-summary">{PROFILE.firedamp.shortSummary}</p>
-          <p class="desktop-only-detail">{PROFILE.firedamp.summary}</p>
-          <div class="pill-row">
-            {PROFILE.firedamp.stack.map((tech) => (
-              <span class="pill pill--amber">{tech}</span>
-            ))}
-          </div>
-          <a class="artifact-inspect-link" href="/artifacts/#firedamp">
-            <span>Inspect artifact &rarr;</span>
-          </a>
-        </div>
-        <a
-          class="cta cta-outline desktop-only-detail"
-          href={PROFILE.firedamp.repoUrl}
-          target="_blank"
-          rel="noopener noreferrer"
+    <div class="project-window-list" role="list">
+      {[PROFILE.firedamp, PROFILE.chrona].map((project) => (
+        <article
+          class="project-row artifact-clickable"
+          role="listitem"
+          data-scene-hover={project.id}
+          data-artifact-href={`/artifacts/#${project.id}`}
         >
-          <Icon name="branch" size={18} />
-          <span>View on GitHub</span>
-          <Icon name="external" size={16} />
-        </a>
-      </div>
-
-      {PROFILE.firedamp.highlights && (
-        <ul class="desktop-only-detail" style="padding-left:1.25rem;color:var(--cream-dim);display:grid;gap:0.45rem;">
-          {PROFILE.firedamp.highlights.map((item) => (
-            <li>{item}</li>
-          ))}
-        </ul>
-      )}
-
-      <div class="case-steps desktop-only-detail">
-        {PROFILE.firedampSteps.map((step) => (
-          <div class="case-step">
-            <span
-              class={
-                step.id === 'detect'
-                  ? 'case-step-tag case-step-tag--coral'
-                  : 'case-step-tag'
-              }
+          <div class="project-row-info">
+            <h3 class="project-row-title">{project.title}</h3>
+            <p class="project-row-summary">{project.shortSummary}</p>
+          </div>
+          <div class="project-row-actions">
+            <a
+              class="icon-btn"
+              href={project.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`View ${project.title} on GitHub`}
+              title="View on GitHub"
             >
-              {step.marker}
-            </span>
-            <h3 style="font-size:1.05rem;">{step.title}</h3>
-            <p style="font-size:0.92rem;margin-top:0.45rem;">{step.summary}</p>
+              <Icon name="branch" size={18} />
+            </a>
+            <a
+              class="icon-btn project-row-arrow"
+              href={`/artifacts/#${project.id}`}
+              aria-label={`Inspect ${project.title} in Artifacts`}
+              title="Inspect artifact"
+            >
+              <Icon name="arrow-right" size={18} />
+            </a>
           </div>
-        ))}
-      </div>
+        </article>
+      ))}
     </div>
-
-    <article class="card artifact-clickable" style="margin-top:1.25rem;" data-scene-hover="chrona" data-artifact-href="/artifacts/#chrona">
-      <div class="case-file-header" style="margin-bottom:1.1rem;padding-bottom:1rem;">
-        <div>
-          <span class="card-label card-label--mist">{PROFILE.chrona.eyebrow}</span>
-          <h3>{PROFILE.chrona.title}</h3>
-          {PROFILE.chrona.subtitle && (
-            <p class="mono-meta" style="margin-top:0.25rem;color:var(--amber);">
-              {PROFILE.chrona.subtitle}
-            </p>
-          )}
-        </div>
-        <a
-          class="cta cta-outline desktop-only-detail"
-          href={PROFILE.chrona.repoUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Icon name="branch" size={18} />
-          <span>View on GitHub</span>
-          <Icon name="external" size={16} />
-        </a>
-      </div>
-
-      <p class="mobile-only-summary">{PROFILE.chrona.shortSummary}</p>
-      <p class="desktop-only-detail">{PROFILE.chrona.summary}</p>
-
-      {PROFILE.chrona.highlights && (
-        <ul class="desktop-only-detail" style="margin-top:1rem;padding-left:1.25rem;color:var(--cream-dim);display:grid;gap:0.45rem;">
-          {PROFILE.chrona.highlights.map((item) => (
-            <li>{item}</li>
-          ))}
-        </ul>
-      )}
-
-      <div class="pill-row">
-        {PROFILE.chrona.stack.map((tech) => (
-          <span class="pill">{tech}</span>
-        ))}
-      </div>
-
-      <a class="artifact-inspect-link" href="/artifacts/#chrona">
-        <span>Inspect artifact &rarr;</span>
-      </a>
-    </article>
   </section>
 
   <section class="section-band sheet-section" id="experience" aria-labelledby="experience-heading">
@@ -195,45 +133,71 @@ const latestPosts = getAllPosts().slice(0, 3);
       ))}
     </div>
 
-    <div class="card-grid-2">
-      {PROFILE.experience.map((job) => (
-        <article class="card">
-          <span class="card-label">{job.period}</span>
-          <h3>{job.org}</h3>
-          <p class="mono-meta" style="margin-top:0.25rem;">{job.role}</p>
-          <p style="margin-top:0.85rem;">{job.summary}</p>
-          {job.stack && (
-            <div class="pill-row">
-              {job.stack.map((s) => (
-                <span class="pill">{s}</span>
-              ))}
+    <div class="experience-roadmap" id="experience-roadmap">
+      {PROFILE.experience.map((job, idx) => (
+        <>
+          <div class={`roadmap-node roadmap-node--${idx % 2 === 0 ? 'left' : 'right'}`} style={`--node-idx: ${idx};`}>
+            <span class="roadmap-dot" aria-hidden="true"></span>
+            <article class="card roadmap-card">
+              <span class="card-label">{job.period}</span>
+              <h3>{job.org}</h3>
+              <p class="mono-meta" style="margin-top:0.25rem;">{job.role}</p>
+              <p style="margin-top:0.85rem;">{job.summary}</p>
+              {job.stack && (
+                <div class="pill-row">
+                  {job.stack.map((s) => (
+                    <span class="pill">{s}</span>
+                  ))}
+                </div>
+              )}
+              {(job.url || job.repoUrl) && (
+                <div class="cta-row" style="margin-top:1.25rem;">
+                  {job.url && (
+                    <a
+                      class="pill pill--amber"
+                      href={job.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      spacelegion.org
+                    </a>
+                  )}
+                  {job.repoUrl && (
+                    <a
+                      class="pill"
+                      href={job.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      github.com/space-legion
+                    </a>
+                  )}
+                </div>
+              )}
+            </article>
+          </div>
+          {idx < PROFILE.experience.length - 1 && (
+            <div class={`roadmap-edge roadmap-edge--${idx % 2 === 0 ? 'ltr' : 'rtl'}`} style={`--edge-idx: ${idx};`} aria-hidden="true">
+              <svg class="roadmap-svg" viewBox="0 0 240 96" preserveAspectRatio="none">
+                {idx % 2 === 0 ? (
+                  <>
+                    <path class="roadmap-path-bg" d="M 48 4 C 48 54, 192 42, 192 92" />
+                    <path class="roadmap-path-fg" d="M 48 4 C 48 54, 192 42, 192 92" pathLength="1" />
+                    <circle class="roadmap-pin" cx="48" cy="4" r="4" />
+                    <circle class="roadmap-pin roadmap-pin--end" cx="192" cy="92" r="4" />
+                  </>
+                ) : (
+                  <>
+                    <path class="roadmap-path-bg" d="M 192 4 C 192 54, 48 42, 48 92" />
+                    <path class="roadmap-path-fg" d="M 192 4 C 192 54, 48 42, 48 92" pathLength="1" />
+                    <circle class="roadmap-pin" cx="192" cy="4" r="4" />
+                    <circle class="roadmap-pin roadmap-pin--end" cx="48" cy="92" r="4" />
+                  </>
+                )}
+              </svg>
             </div>
           )}
-          {(job.url || job.repoUrl) && (
-            <div class="cta-row" style="margin-top:1.25rem;">
-              {job.url && (
-                <a
-                  class="pill pill--amber"
-                  href={job.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  spacelegion.org
-                </a>
-              )}
-              {job.repoUrl && (
-                <a
-                  class="pill"
-                  href={job.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  github.com/space-legion
-                </a>
-              )}
-            </div>
-          )}
-        </article>
+        </>
       ))}
     </div>
   </section>
@@ -244,9 +208,9 @@ const latestPosts = getAllPosts().slice(0, 3);
       <h2 id="foundations-heading">Education &amp; Stack</h2>
     </div>
 
-    <div class="card-grid-2" style="margin-bottom:1.5rem;">
-      {PROFILE.education.map((edu) => (
-        <article class="card">
+    <div class="card-grid-2 splash-grid" style="margin-bottom:1.5rem;">
+      {PROFILE.education.map((edu, idx) => (
+        <article class="card splash-card" style={`--splash-idx: ${idx};`}>
           <span class="card-label">{edu.period} &middot; {edu.note}</span>
           <h3>{edu.degree}</h3>
           <p class="mono-meta" style="margin-top:0.25rem;">{edu.institution}</p>
@@ -259,9 +223,9 @@ const latestPosts = getAllPosts().slice(0, 3);
       ))}
     </div>
 
-    <div class="skills-list">
-      {PROFILE.skills.map((group) => (
-        <div class="skill-group">
+    <div class="skills-list splash-grid">
+      {PROFILE.skills.map((group, idx) => (
+        <div class="skill-group splash-card" style={`--splash-idx: ${idx + 2};`}>
           <span class="card-label">{group.label}</span>
           <ul class="skill-items">
             {group.items.map((item) => (
@@ -379,30 +343,70 @@ const latestPosts = getAllPosts().slice(0, 3);
           el.classList.add('hero-matrix-ready');
         });
       } else {
-        const fireHeroResolve = () => {
+        const fireHeroResolve = (immediate = false) => {
           heroEls.forEach((el) => {
-            const delay = parseInt(el.dataset.matrixDelay ?? '0', 10);
-            window.setTimeout(() => el.classList.add('hero-matrix-ready'), delay);
+            const delay = immediate ? 0 : parseInt(el.dataset.matrixDelay ?? '0', 10);
+            if (delay > 0) {
+              window.setTimeout(() => el.classList.add('hero-matrix-ready'), delay);
+            } else {
+              el.classList.add('hero-matrix-ready');
+            }
             runMatrixResolve(el, delay);
           });
         };
 
         if (document.documentElement.dataset.splashDone === 'true') {
-          fireHeroResolve();
+          fireHeroResolve(true);
         } else {
-          window.addEventListener('lattice:splash-done', fireHeroResolve, { once: true });
-          window.setTimeout(fireHeroResolve, 1400);
+          window.addEventListener('lattice:splash-done', () => fireHeroResolve(false), { once: true });
+          window.setTimeout(() => fireHeroResolve(false), 1400);
         }
       }
 
       // --- Card entrance choreography (IntersectionObserver, 70ms stagger) ---
+      const roadmap = document.getElementById('experience-roadmap');
+      const foundations = document.getElementById('foundations');
       const cards = Array.from(
-        document.querySelectorAll<HTMLElement>('.card, .case-file-panel, .stat-tile, .skill-group')
+        document.querySelectorAll<HTMLElement>(
+          '.card:not(.roadmap-card):not(.splash-card), .case-file-panel, .stat-tile, .skill-group:not(.splash-card)'
+        )
       );
 
       if (reduced) {
         cards.forEach((c) => c.classList.add('is-visible'));
+        roadmap?.classList.add('is-expanded');
+        foundations?.classList.add('is-splashed');
         return;
+      }
+
+      if (roadmap) {
+        const roadmapObserver = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                roadmap.classList.add('is-expanded');
+                roadmapObserver.unobserve(roadmap);
+              }
+            }
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -32px 0px' }
+        );
+        roadmapObserver.observe(roadmap);
+      }
+
+      if (foundations) {
+        const foundationsObserver = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                foundations.classList.add('is-splashed');
+                foundationsObserver.unobserve(foundations);
+              }
+            }
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -32px 0px' }
+        );
+        foundationsObserver.observe(foundations);
       }
 
       cards.forEach((c) => {
@@ -448,6 +452,7 @@ const latestPosts = getAllPosts().slice(0, 3);
         }
 
     initHomeAnimations();
+    document.addEventListener('astro:after-swap', initHomeAnimations);
     document.addEventListener('astro:page-load', initHomeAnimations);
 
     function initArtifactCardClicks() {
